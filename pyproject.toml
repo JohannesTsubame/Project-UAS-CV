@@ -1,0 +1,8 @@
+[project]
+name = "project-uas-cv"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "ultralytics>=8.4.254",
+    "uv==0.14.0",
+]
