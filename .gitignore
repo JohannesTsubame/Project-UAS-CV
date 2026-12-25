@@ -226,4 +226,5 @@ __marimo__/
 
 # Project Specific
 model/
-data/
+yolo_data/
+runs/
