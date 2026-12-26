@@ -3,20 +3,15 @@ import tempfile
 
 import gradio as gr
 
-COLUMNS = ["item", "confidence", "x_min", "y_min", "x_max", "y_max"]
+from detect import detect_outfit
+
+COLUMNS = ["label", "confidence", "x1", "y1", "x2", "y2"]
 
 
 def detect(image, conf_threshold):
-    """Placeholder: replace with your model or API call.
-
-    Must return (annotated_image, rows), with each row matching COLUMNS.
-    """
-    rows = [
-        ["shirt", 0.95, 10, 20, 200, 220],
-        ["pants", 0.88, 30, 230, 190, 480],
-    ]
-    rows = [row for row in rows if row[1] >= conf_threshold]
-    return image, rows
+    annotated, detections = detect_outfit(image, conf_threshold)
+    rows = [[d[column] for column in COLUMNS] for d in detections]
+    return annotated, rows
 
 
 def save_csv(rows):
@@ -66,7 +61,7 @@ with gr.Blocks(title="Clothing detection") as demo:
             input_image = gr.Image(label="Input image", type="pil")
             conf_input = gr.Number(
                 label="Confidence threshold",
-                value=0.0, minimum=0.0, maximum=1.0, step=0.05,
+                value=0.3, minimum=0.0, maximum=1.0, step=0.05,
             )
             detect_button = gr.Button("Detect clothing", variant="primary")
             clear_button = gr.Button("Clear image")
