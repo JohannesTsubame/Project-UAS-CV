@@ -1,16 +1,37 @@
+import base64
 import csv
+import io
+import os
 import tempfile
 
 import gradio as gr
-
-from detect import detect_outfit
+import requests
+from PIL import Image
 
 COLUMNS = ["label", "confidence", "x1", "y1", "x2", "y2"]
+API_URL = os.getenv(
+    "API_URL", f"http://127.0.0.1:{os.getenv('PORT', '8000')}/detect"
+)
 
 
 def detect(image, conf_threshold):
-    annotated, detections = detect_outfit(image, conf_threshold)
-    rows = [[d[column] for column in COLUMNS] for d in detections]
+    """Send the image to the FastAPI endpoint."""
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")
+    try:
+        response = requests.post(
+            API_URL,
+            files={"file": ("image.png", buffer.getvalue(), "image/png")},
+            data={"conf_threshold": conf_threshold},
+            timeout=120,
+        )
+        response.raise_for_status()
+    except requests.RequestException as error:
+        raise gr.Error(f"Detection request failed: {error}")
+
+    result = response.json()
+    annotated = Image.open(io.BytesIO(base64.b64decode(result["image"])))
+    rows = [[d[column] for column in COLUMNS] for d in result["detections"]]
     return annotated, rows
 
 
@@ -79,7 +100,3 @@ with gr.Blocks(title="Clothing detection") as demo:
     detect_button.click(run, inputs=[input_image, conf_input], outputs=outputs)
     clear_button.click(lambda: None, outputs=input_image)
     input_image.change(clear, outputs=outputs)  # drop old results
-
-
-if __name__ == "__main__":
-    demo.launch()
