@@ -44,3 +44,6 @@ run the script
 ```
 python deteksi.py
 ```
+
+### Misc Stuff
+Video Link : 

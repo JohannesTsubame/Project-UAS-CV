@@ -1,0 +1,5 @@
+label,confidence,x1,y1,x2,y2
+sleeve,0.86,24,182,224,757
+sleeve,0.85,850,218,975,730
+collar,0.62,359,102,652,443
+"top, t-shirt, sweatshirt",0.37,37,116,977,1077

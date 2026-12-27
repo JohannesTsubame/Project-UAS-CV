@@ -1,3 +1,7 @@
 label,confidence,x1,y1,x2,y2
-"top, t-shirt, sweatshirt",0.88,292,694,1154,1799
-neckline,0.86,402,688,1057,1027
+"top, t-shirt, sweatshirt",0.91,53,12,947,1069
+sleeve,0.8,39,75,203,479
+sleeve,0.74,735,63,945,522
+neckline,0.58,291,14,643,94
+shorts,0.41,210,1020,860,1522
+pants,0.3,209,1020,860,1528
