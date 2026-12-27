@@ -33,3 +33,14 @@ Open the website at this endpoint
 ```
 http://127.0.0.1:8000/ui/
 ```
+
+### Running the detection app for tugas
+Change into tugas directory
+``` 
+cd tugas-cv-310124023844/
+```
+
+run the script
+```
+python deteksi.py
+```
