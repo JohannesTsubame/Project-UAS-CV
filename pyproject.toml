@@ -9,19 +9,10 @@ dependencies = [
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
     "matplotlib-inline>=0.2.2",
+    "opencv-python>=5.1.0.95",
     "tqdm>=4.70.2",
     "ultralytics>=8.4.254",
     "uv==0.14.0",
 ]
 
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
 
-[tool.uv.sources]
-torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
-torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
-
-[tool.uv]
-override-dependencies = ["opencv-python; sys_platform == 'never'"]

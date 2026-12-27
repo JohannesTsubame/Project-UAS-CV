@@ -13,7 +13,6 @@ API_URL = os.getenv(
     "API_URL", f"http://127.0.0.1:{os.getenv('PORT', '8000')}/detect"
 )
 
-
 def detect(image, conf_threshold):
     """Send the image to the FastAPI endpoint."""
     buffer = io.BytesIO()

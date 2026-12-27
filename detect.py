@@ -2,10 +2,7 @@ from pathlib import Path
 from PIL import Image
 from ultralytics import YOLO
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-
-MODEL_DIR = SCRIPT_DIR.parent / "notebooks" / "runs" / "detect" / "model"
-model = YOLO(f"{MODEL_DIR}/yolo26n-fashion-3844-10epochs.pt-3/weights/best.pt")
+model = YOLO(f"./notebooks/runs/detect/model/yolo26n-fashion-3844-10epochs.pt-3/weights/best.pt")
 
 def yolo_to_dict(res) -> list:
     daftar = []
