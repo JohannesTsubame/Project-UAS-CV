@@ -46,4 +46,4 @@ python deteksi.py
 ```
 
 ### Misc Stuff
-Video Link : 
+Video Link : https://youtu.be/FcaOu6dZZBI?si=EScvXVddRh3grbkB
