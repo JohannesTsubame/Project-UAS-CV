@@ -14,3 +14,5 @@ result = model.predict("./foto/", conf=0.3, stream=True)
 for i, res in enumerate(result):
     res.save(filename=f"hasil/hasil_{i+1}.jpg")
     result_to_csv(res=res, i=i) 
+
+print("Results saved to hasil")
